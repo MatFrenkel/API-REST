@@ -11,7 +11,7 @@ app = FastAPI(
     title=settings.PROJECT_NAME,
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     debug=settings.ENVIRONMENT == "local",
-    generate_unique_id_function=lambda route: f"{route.tags[0]}-{route.name}",
+    generate_unique_id_function=lambda route: f"{route.tags[0]}-{route.name}" if route.tags else route.name,
 )
 
 if settings.BACKEND_CORS_ORIGINS:

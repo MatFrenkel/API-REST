@@ -23,6 +23,10 @@ services:
     ports:
       - "8000:8000"
     environment:
+      - POSTGRES_SERVER=db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=promanage
       - DATABASE_URL=postgresql+asyncpg://postgres:postgres@db:5432/promanage
       - SECRET_KEY=changethis_secret_key_in_production
       - ACCESS_TOKEN_EXPIRE_MINUTES=30
